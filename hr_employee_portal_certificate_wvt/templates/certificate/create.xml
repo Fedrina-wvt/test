@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="certificate_create" name="Create Certificate">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Certificates: Create Request'" />
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Request Certificate</h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog" />
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card" />
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body custom-inputs">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <form method="post" enctype="multipart/form-data">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Employee</label>
+                                                <div class="col-sm-9">
+                                                    <select
+                                                        class="form-control"
+                                                        name="empl_id"
+                                                        required="True"
+                                                    >
+                                                        <option
+                                                            value=""
+                                                        >- Select -</option>
+                                                        <t
+                                                            t-foreach="employees"
+                                                            t-as="item"
+                                                        >
+                                                            <option
+                                                                t-att-value="item.id"
+                                                            >
+                                                                <t t-esc="item.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Type</label>
+                                                <div class="col-sm-9">
+                                                    <t t-foreach="types" t-as="item">
+                                                        <div class="form-check">
+                                                            <input
+                                                                class="form-check-input"
+                                                                type="radio"
+                                                                name="type"
+                                                                t-att-value="item[0]"
+                                                                t-att-checked="'checked' if item[0] == 'salary_cert' else None"
+                                                                required="true"
+                                                            />
+                                                            <label
+                                                                class="form-check-label"
+                                                            >
+                                                                <t t-esc="item[1]" />
+                                                            </label>
+                                                        </div>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label
+                                                    class="col-sm-3"
+                                                >Nationality</label>
+                                                <div class="col-sm-9">
+                                                    <input
+                                                        class="form-control"
+                                                        type="text"
+                                                        name="nationality"
+                                                        placeholder="Type your nationality in Placeholder"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Purpose</label>
+                                                <div class="col-sm-9">
+                                                    <textarea
+                                                        name="purpose_of_certificate"
+                                                        class="form-control"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3">
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-primary"
+                                                >Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

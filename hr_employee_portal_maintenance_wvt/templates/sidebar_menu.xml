@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template
+        id="inherit_sidebar_menu"
+        inherit_id="devnix_hr_employee_portal.sidebar_menu"
+    >
+        <xpath expr="//li[@class='sidebar-list'][last()]" position="after">
+            <li
+                class="sidebar-list"
+                name="maintenance_menu"
+                t-if="request.env.user.portal_maintenance"
+            >
+                <i class="fa fa-thumb-tack" />
+                <a class="sidebar-link sidebar-title" href="#">
+                    <svg class="fill-icon">
+                        <use
+                            href="/devnix_hr_employee_portal/static/src/assets/svg/icon-sprite.svg#dash"
+                        />
+                    </svg>
+                    <span>Maintenance</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a
+                            class="submenu-title"
+                            href="/portal/maintenance/create"
+                        >Create Request</a>
+                    </li>
+                    <li>
+                        <a
+                            class="submenu-title"
+                            href="/portal/maintenance/my"
+                        >My Requests</a>
+                    </li>
+                </ul>
+            </li>
+        </xpath>
+    </template>
+</odoo>

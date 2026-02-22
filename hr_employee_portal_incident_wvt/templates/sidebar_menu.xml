@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="sidebar_menu" inherit_id="hr_employee_portal_wvt.sidebar_menu">
+        <xpath expr="//li[@class='sidebar-list'][last()]" position="after">
+            <li
+                class="sidebar-list"
+                name="incident_menu"
+                t-if="request.env.user.portal_incident"
+            >
+                <i class="fa fa-thumb-tack" />
+                <a class="sidebar-link sidebar-title" href="#">
+                    <svg class="fill-icon">
+                        <use
+                            href="/devnix_hr_employee_portal/static/src/assets/svg/icon-sprite.svg#pencil"
+                        />
+                    </svg>
+                    <span>Incidents</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a
+                            class="submenu-title"
+                            href="/portal/incident/create"
+                        >Create Report</a>
+                    </li>
+                    <li>
+                        <a
+                            class="submenu-title"
+                            href="/portal/incident/my"
+                        >My Reports</a>
+                    </li>
+                </ul>
+            </li>
+        </xpath>
+    </template>
+</odoo>

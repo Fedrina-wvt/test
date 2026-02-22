@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_create_fleet_location" model="ir.actions.server">
+        <field name="name">Create Stock Location</field>
+        <field name="model_id" ref="fleet.model_fleet_vehicle" />
+        <field name="binding_model_id" ref="fleet.model_fleet_vehicle" />
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">records._create_stock_location()</field>
+    </record>
+</odoo>

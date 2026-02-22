@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="fleet_vehicle_log_contract_view_form_inherit_hr" model="ir.ui.view">
+        <field name="name">fleet.vehicle.log.contract.form.inherit.hr</field>
+        <field name="model">fleet.vehicle.log.contract</field>
+        <field
+            name="inherit_id"
+            ref="hr_fleet.fleet_vehicle_log_contract_view_form_inherit_hr"
+        />
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field
+                    name="tag_ids"
+                    string="Fleet Status Tag"
+                    widget="many2many_tags"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

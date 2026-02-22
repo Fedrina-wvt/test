@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template
+        id="sidebar_menu"
+        name="My Portal"
+        inherit_id="devnix_hr_employee_portal.sidebar_menu"
+    >
+        <!-- Add name to Home -->
+        <xpath expr="//a[@href='/portal']/.." position="attributes">
+            <attribute name="name">home_menu</attribute>
+        </xpath>
+
+        <!-- Add name to Employees -->
+        <xpath expr="//a[@href='/portal/employees/employees']/.." position="attributes">
+            <attribute name="name">employees_menu</attribute>
+        </xpath>
+
+        <!-- Add name to Attendance -->
+        <xpath
+            expr="//a[@href='/portal/attendance/check']/../../.."
+            position="attributes"
+        >
+            <attribute name="name">attendance_menu</attribute>
+        </xpath>
+
+
+        <!-- Add name to Leaves -->
+        <xpath expr="//a[@href='/portal/leaves/create']/../../.." position="attributes">
+            <attribute name="name">leaves_menu</attribute>
+        </xpath>
+
+        <!-- Add name to Payroll -->
+         <xpath
+            expr="//a[@href='/portal/payroll/create']/../../.."
+            position="attributes"
+        >
+            <attribute name="name">payroll_menu</attribute>
+        </xpath>
+
+        <xpath expr="//li[@name='employees_menu']" position="attributes">
+            <attribute name="t-if">request.env.user.portal_employee</attribute>
+        </xpath>
+        <xpath expr="//li[@name='attendance_menu']" position="attributes">
+            <attribute name="t-if">request.env.user.portal_attendance</attribute>
+        </xpath>
+        <xpath expr="//li[@name='leaves_menu']" position="attributes">
+            <attribute name="t-if">request.env.user.portal_leaves</attribute>
+        </xpath>
+        <xpath expr="//li[@name='payroll_menu']" position="attributes">
+            <attribute name="t-if">request.env.user.portal_payroll</attribute>
+        </xpath>
+    </template>
+</odoo>

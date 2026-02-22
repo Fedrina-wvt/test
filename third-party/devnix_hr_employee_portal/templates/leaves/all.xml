@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="leaves_all">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Employees Leaves'"/>
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Leaves</h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog"></i>
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <form>
+                            <div class="row mb-2">
+                                <div class="col-md-3">
+                                    <select class="form-control" name="employee_id">
+                                        <t t-foreach="employees" t-as="item">
+                                            <option t-att-value="item.id" t-att-selected="item.id == int(post.get('employee_id')) if post.get('employee_id') else False"><t t-esc="item.name" /></option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="date" class="form-control" name="date_from" t-att-value="post.get('date_from')" />
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="date" class="form-control" name="date_to" t-att-value="post.get('date_to')" />
+                                </div>
+                                <div class="col-md-3">
+                                    <button type="submit" class="btn btn-success">Filter</button>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="dt-ext table-responsive">
+                            <table class="display" id="export-button">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Employee</th>
+                                        <th scope="col">Type</th>
+                                        <th scope="col">Duration</th>
+                                        <th scope="col">Description</th>
+                                        <th scope="col">Date From</th>
+                                        <th scope="col">Date To</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="records" t-as="item">
+                                        <tr>
+                                            <td><t t-esc="item.employee_id.name" /></td>
+                                            <td><t t-esc="item.holiday_status_id.name" /></td>
+                                            <td><t t-esc="item.number_of_days" /></td>
+                                            <td><t t-esc="item.name" /></td>
+                                            <td><t t-esc="item.request_date_from" /></td>
+                                            <td><t t-esc="item.request_date_to" /></td>
+                                            <td><span t-field="item.state" /></td>
+                                            <td>
+                                            <!-- <t t-esc="item.request_date_to" /> -->
+                                                <t t-if="item.can_approve and item.state == 'confirm'">
+                                                    <form method="post">
+                                                        <input type="hidden" name="id" t-att-value="item.id" />
+                                                        <input type="hidden" name="action_type" value="action_approve" />
+                                                        <button type="submit" class="btn btn-primary">Approve</button>
+                                                    </form>
+                                                </t>
+                                                <t t-if="item.state == 'validate1'">
+                                                    <form method="post">
+                                                        <input type="hidden" name="id" t-att-value="item.id" />
+                                                        <input type="hidden" name="action_type" value="action_validate" />
+                                                        <button type="submit" class="btn btn-primary">Validate</button>
+                                                    </form>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

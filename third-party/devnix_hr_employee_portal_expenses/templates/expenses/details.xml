@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="expenses_details">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Employees expenses'"/>
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>expenses</h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog"></i>
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card-body" t-if="record.sheet_id and record.sheet_id.portal_can_approve()">
+                        <t t-if="record.sheet_id.state == 'approve'">
+                            <form method="post" style="width: 50%">
+                                <input type="hidden" name="id" t-att-value="record.id" />
+                                <input type="hidden" name="action_type" value="action_refuse_expense_sheets" />
+                                <button type="submit" class="btn btn-primary">Refuse</button>
+                            </form>
+                            <hr/>
+                        </t>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-2">Description</label>
+                                    <div class="col-sm-10">
+                                        <span t-field="record.name" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-2">Expense Category</label>
+                                    <div class="col-sm-10">
+                                        <span t-field="record.product_id" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-2">Total</label>
+                                    <div class="col-sm-10">
+                                        <span t-field="record.total_amount_currency" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-2">Included Taxes</label>
+                                    <div class="col-sm-10">
+                                        <span t-field="record.tax_ids" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-2">Date</label>
+                                    <div class="col-sm-10">
+                                        <span t-field="record.date" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-2">Paid By</label>
+                                    <div class="col-sm-10">
+                                        <span t-field="record.payment_mode" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-2">Attach Receipt</label>
+                                    <div class="col-sm-10">
+                                        <t t-foreach="record.attachment_ids" t-as="attachment">
+                                            test
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3 row">
+                                    <label class="col-sm-2">Notes</label>
+                                    <div class="col-sm-10">
+                                        <span t-field="record.description" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <t t-if="record.sheet_id.state == 'approve'">
+                            <hr/>
+                            <form method="post">
+                                <input type="hidden" name="id" t-att-value="record.id" />
+                                <input type="hidden" name="action_type" value="action_sheet_move_create" />
+
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="mb-3 row">
+                                            <label class="col-sm-3">Journal</label>
+                                            <div class="col-sm-9">
+                                                <select class="form-control" name="employee_journal_id" required="True">
+                                                    <option value="">- Select -</option>
+                                                    <t t-foreach="journals" t-as="item">
+                                                        <option t-att-value="item.id">
+                                                            <t t-esc="item.name" />
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Post Journal Entries</button>
+                            </form>
+                        </t>
+                        <t t-if="record.sheet_id.state == 'post'">
+                            <hr/>
+                            <form method="post">
+                                <input type="hidden" name="id" t-att-value="record.id" />
+                                <input type="hidden" name="action_type" value="action_register_payment" />
+
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="mb-3 row">
+                                            <label class="col-sm-3">Journal</label>
+                                            <div class="col-sm-9">
+                                                <select class="form-control" name="journal_id" required="True">
+                                                    <option value="">- Select -</option>
+                                                    <t t-foreach="bank_cash" t-as="item">
+                                                        <option t-att-value="item.id">
+                                                            <t t-esc="item.name" />
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Register Payment</button>
+                            </form>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="expenses_create">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'expenses: Create Expense'"/>
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Create Expense</h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog"></i>
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body custom-inputs">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <form method="post" enctype="multipart/form-data">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Description</label>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control" type="text" name="name"
+                                                           placeholder="Type your title in Placeholder"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Expense Category</label>
+                                                <div class="col-sm-9">
+                                                    <select class="form-control" name="product_id" required="True">
+                                                        <option value="">- Select -</option>
+                                                        <t t-foreach="categories" t-as="item">
+                                                            <option t-att-value="item.id">
+                                                                <t t-esc="item.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Total</label>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control" type="text" name="total_amount_currency" value="0.0"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Included Taxes</label>
+                                                <div class="col-sm-9">
+                                                    <select class="form-control" name="tax_ids" required="True">
+                                                        <option value="">- Select -</option>
+                                                        <t t-foreach="taxes" t-as="item">
+                                                            <option t-att-value="item.id">
+                                                                <t t-esc="item.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Date</label>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control" type="date" name="date"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Paid By</label>
+                                                <div class="col-sm-9">
+                                                    <select class="form-control" name="payment_mode">
+                                                        <option value="own_account" selected="selected">
+                                                            Employee
+                                                        </option>
+                                                        <option value="company_account">
+                                                            Company
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Attach Receipt</label>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control" type="file" name="attach_receipt"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Notes</label>
+                                                <div class="col-sm-9">
+                                                    <textarea name="description" class="form-control" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3">
+                                                <button type="submit" class="btn btn-primary">Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

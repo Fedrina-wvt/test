@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<odoo>
+    <record id="hr_equipment_view_form" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    class="oe_stat_button"
+                    name="action_view_pickings"
+                    icon="fa-truck"
+                    type="object"
+                    groups="stock.group_stock_user"
+                >
+                    <field name="picking_count" string="Transfers" widget="statinfo" />
+                </button>
+                <button
+                    name="action_open_moves"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-bars"
+                    invisible="moves_count == 0"
+                >
+                    <field name="moves_count" widget="statinfo" string="Stock Moves" />
+                </button>
+            </xpath>
+            <field name="category_id" position="before">
+                <field name="product_id" />
+                <field
+                    name="lot_id"
+                    invisible="tracking == 'none' or not product_id"
+                    domain="[('location_id', '=', lot_stock_id)]"
+                    options="{'no_create': True}"
+                />
+            </field>
+            <xpath expr="//group//field[@name='serial_no']" position="after">
+                <field name="warehouse_id" readonly="1" />
+                <field name="location_id" readonly="1" />
+                <field name="lot_stock_id" readonly="1" />
+                <field name="tracking" readonly="1" />
+                <field name="picking_ids" invisible="1" />
+            </xpath>
+        </field>
+    </record>
+
+    <!--<record id="fleet_vehicle_view_kanban" model="ir.ui.view">
+        <field name="name">maintenance.equipment.kanban</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_kanban" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="product_ids" widget="many2many_tags" />
+            </xpath>
+        </field>
+    </record>-->
+</odoo>

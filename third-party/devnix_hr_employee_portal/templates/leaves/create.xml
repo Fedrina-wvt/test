@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="leaves_create">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Leaves: Create Leave'"/>
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Create Leave</h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog"></i>
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body custom-inputs">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <form>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Leave Type</label>
+                                                <div class="col-sm-9">
+                                                    <select class="form-control" name="holiday_status_id" required="True">
+                                                        <option value="">- Select -</option>
+                                                        <t t-foreach="types" t-as="item">
+                                                            <option t-att-value="item.id" t-att-data-virtual_remaining_leaves="item.virtual_remaining_leaves" t-att-data-request_unit="item.request_unit" t-att-data-max_leaves="item.max_leaves">
+                                                                <t t-esc="item.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row leave_options">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3"></label>
+                                                <div class="col-sm-9">
+                                                    <input type="checkbox" name="request_unit_half" value="1" /> Half Day
+                                                    <input type="checkbox" name="request_unit_hours" value="1" /> Custom Hours
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Date from</label>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control" type="date" name="request_date_from"
+                                                           placeholder="Type your title in Placeholder"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row date_to">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Date to</label>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control" type="date" name="request_date_to"
+                                                           placeholder="Type your title in Placeholder"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row hide_field half_day">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Period</label>
+                                                <div class="col-sm-9">
+                                                    <select name="request_date_from_period" class="form-control">
+                                                        <option value="">- Select -</option>
+                                                        <option value="am">Morning</option>
+                                                        <option value="pm">Afternoon</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row hide_field custom_hours">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">From</label>
+                                                <div class="col-sm-9">
+                                                    <select name="request_hour_from" class="form-control">
+                                                        <option value="">- Select -</option>
+                                                        <t t-foreach="hours_values" t-as="hour">
+                                                            <option t-att-value="'%s' % hour[0] if hour[0] != 0 else '0'"><t t-esc="hour[1]" /></option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row hide_field custom_hours">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">To</label>
+                                                <div class="col-sm-9">
+                                                    <select name="request_hour_to" class="form-control">
+                                                        <option value="">- Select -</option>
+                                                        <t t-foreach="hours_values" t-as="hour">
+                                                            <option t-att-value="hour[0]"><t t-esc="hour[1]" /></option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Description</label>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control" type="text" name="name"
+                                                           placeholder="Type your title in Placeholder"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3">
+                                                <button type="submit" class="btn btn-primary">Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col-md-4">
+                                <div id="leave_details" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

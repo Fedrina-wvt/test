@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="1">
+    <record
+        id="hr_contract_salary_driving_info_home"
+        model="hr.contract.salary.personal.info.type"
+    >
+        <field name="name">Driving Information Home</field>
+        <field name="sequence">500</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_driving_info_work"
+        model="hr.contract.salary.personal.info.type"
+    >
+        <field name="name">Driving Information Work</field>
+        <field name="sequence">600</field>
+    </record>
+</odoo>

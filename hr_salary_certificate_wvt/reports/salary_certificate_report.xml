@@ -1,0 +1,69 @@
+<odoo>
+  <template id="hr_salary_certificate.report_salary_certificate">
+      <t t-foreach="docs" t-as="doc">
+              <t t-call="web.external_layout">
+                 <t t-call="web.html_container">
+                  <div class="page">
+                    <div class="container">
+                      <div
+                                style="text-align:center; font-family: 'Times New Roman', serif;"
+                            >
+                        <br />
+                        <h2><u>SALARY CERTIFICATE</u></h2>
+                      </div>
+                      <div
+                                style="margin-top: 30px; font-size: 16px; font-family: 'Times New Roman', serif; color: black;"
+                            >
+                        <p>
+                          <strong>Date:</strong>
+                          <t t-if="doc.issued_date">
+                            <span t-field="doc.issued_date" />
+                          </t>
+                        </p>
+
+                        <p><b>To Whom It May Concern:</b></p>
+
+                        <p>
+                            This is to certify that Mr. <b><span
+                                            t-field="doc.empl_id.name"
+                                        /></b>, bearing a
+                          <t t-if="doc.nationality">
+                            <span t-esc="doc.nationality" />
+                          </t>
+                          <t t-if="doc.empl_id.passport_id">
+                            passport number <span
+                                            t-esc="doc.empl_id.passport_id"
+                                        /> , is currently employed with
+                          </t>
+                          Water Vision Technology as a
+                          <span t-field="doc.empl_id.job_id.name" />.
+                        </p>
+
+                        <p>
+                          His monthly salary amounts to
+                          <span t-field="doc.currency_id.symbol" /> <span
+                                        t-field="doc.salary"
+                                    /> OMR.
+                          Additionally, our organization provides him with accommodation and transportation facilities.
+                        </p>
+
+                        <p>
+                          This certificate is provided to facilitate the opening of a bank account on his behalf.
+                        </p>
+                      </div>
+
+                      <div
+                                style="text-align: left; margin-top: 60px; font-family: 'Times New Roman', serif; color: black;"
+                            >
+                        <p>Yours sincerely,</p>
+                        <br /><br />
+                        <p><strong>Ana Kristina B. Boncodin</strong></p>
+                        <p>Human Resources, Water Vision Technology</p>
+                      </div>
+                    </div>
+                  </div>
+                </t>
+            </t>
+        </t>
+  </template>
+</odoo>

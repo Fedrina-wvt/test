@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="payroll_view">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="record.number" />
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><t t-esc="record.number" /></h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog"></i>
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <p><strong>Description:</strong> <t t-esc="record.name" /></p>
+                                <p><strong>Period:</strong> <t t-esc="record.date_from" /> - <t t-esc="record.date_to" /></p>
+                                <p><strong>Structure:</strong> <t t-esc="record.struct_id.name" /></p>
+                                <p><strong>Contract:</strong> <t t-esc="record.contract_id.name" /></p>
+
+                                <h5 class="mt-3 mb-2">Worked Days</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th scope="col">Description</th>
+                                                <th scope="col">Code</th>
+                                                <th scope="col">Number of days</th>
+                                                <th scope="col">Number of hours</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="record.worked_days_line_ids" t-as="item">
+                                                <tr>
+                                                    <td><t t-esc="item.name" /></td>
+                                                    <td><t t-esc="item.code" /></td>
+                                                    <td><t t-esc="item.number_of_days" /></td>
+                                                    <td><t t-esc="item.number_of_hours" /></td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <h5 class="mt-3 mb-2">Other Inputs</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th scope="col">Description</th>
+                                                <th scope="col">Code</th>
+                                                <th scope="col">Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="record.input_line_ids" t-as="item">
+                                                <tr>
+                                                    <td><t t-esc="item.name" /></td>
+                                                    <td><t t-esc="item.code" /></td>
+                                                    <td><t t-esc="item.amount" /></td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-md-4 right-border">
+                                <h3 class="mt-3">Salary Details</h3>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th scope="col">Description</th>
+                                                <th scope="col">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="record.line_ids" t-as="item">
+                                                <tr>
+                                                    <td><t t-esc="item.name" /></td>
+                                                    <td><t t-esc="item.total" /></td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

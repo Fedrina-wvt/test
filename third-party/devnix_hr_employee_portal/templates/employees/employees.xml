@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="employees_employees">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Employees: All Employees'"/>
+            <div class="container-fluid">
+                <div class="row">
+                    <t t-foreach="records" t-as="item">
+                        <div class="col-xl-4 col-sm-6 col-xxl-3 col-ed-4 box-col-4">
+                            <div class="card social-profile">
+                                <div class="card-body">
+                                    <div class="social-img-wrap">
+                                        <div class="social-img">
+                                            <img t-att-src="'/web/image/hr.employee/' + str(item.id) + '/image_512'" alt="profile" />
+                                        </div>
+                                        <div class="edit-icon">
+                                            <svg>
+                                                <use href="/devnix_hr_employee_portal/static/src/assets/svg/icon-sprite.svg#profile-check"></use>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="social-details">
+                                        <h5 class="mb-1">
+                                            <a href="/"><t t-esc="item.name" /></a>
+                                        </h5>
+                                        <div class="f-light" t-if="item.job_id"><i class="fa fa-briefcase"></i> <t t-esc="item.job_id.name" /></div>
+                                        <div class="f-light" t-if="item.parent_id"><i class="fa fa-user"></i> <t t-esc="item.parent_id.name" /></div>
+<!--                                        <ul class="card-social">-->
+<!--                                            <li>-->
+<!--                                                <a href="https://www.facebook.com/" target="_blank">-->
+<!--                                                    <i class="fa fa-facebook"></i>-->
+<!--                                                </a>-->
+<!--                                            </li>-->
+<!--                                            <li>-->
+<!--                                                <a href="https://accounts.google.com/" target="_blank">-->
+<!--                                                    <i class="fa fa-google-plus"></i>-->
+<!--                                                </a>-->
+<!--                                            </li>-->
+<!--                                            <li>-->
+<!--                                                <a href="https://twitter.com/" target="_blank">-->
+<!--                                                    <i class="fa fa-twitter"></i>-->
+<!--                                                </a>-->
+<!--                                            </li>-->
+<!--                                            <li>-->
+<!--                                                <a href="https://www.instagram.com/" target="_blank">-->
+<!--                                                    <i class="fa fa-instagram"></i>-->
+<!--                                                </a>-->
+<!--                                            </li>-->
+<!--                                            <li>-->
+<!--                                                <a href="https://rss.app/" target="_blank">-->
+<!--                                                    <i class="fa fa-rss"></i>-->
+<!--                                                </a>-->
+<!--                                            </li>-->
+<!--                                        </ul>-->
+<!--                                        <ul class="social-follow">-->
+<!--                                            <li>-->
+<!--                                                <h5 class="mb-0">1,908</h5>-->
+<!--                                                <span class="f-light">Posts</span>-->
+<!--                                            </li>-->
+<!--                                            <li>-->
+<!--                                                <h5 class="mb-0">34.0k</h5>-->
+<!--                                                <span class="f-light">Followers</span>-->
+<!--                                            </li>-->
+<!--                                            <li>-->
+<!--                                                <h5 class="mb-0">897</h5>-->
+<!--                                                <span class="f-light">Following</span>-->
+<!--                                            </li>-->
+<!--                                        </ul>-->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

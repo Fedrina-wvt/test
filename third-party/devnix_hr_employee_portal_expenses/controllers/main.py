@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import base64
 
-from odoo import _, fields, http
+from odoo import _, http
 from odoo.exceptions import AccessError, UserError
 from odoo.http import request
 
@@ -13,6 +13,13 @@ class HrPortal(http.Controller):
             raise AccessError(_('No employee profile is linked to this user.'))
         return employee
 
+    @staticmethod
+    def _to_int(value, default=False):
+        try:
+            return int(value)
+        except (TypeError, ValueError):
+            return default
+
     def _can_manage_expense(self, expense):
         return bool(expense and expense.sheet_id and expense.sheet_id.portal_can_approve())
 
@@ -21,8 +28,9 @@ class HrPortal(http.Controller):
         records = request.env['hr.expense'].sudo().search([
             ('employee_id', '=', self._employee().id),
         ], limit=30, order='id desc')
-        if post.get('id') and post.get('action_type') == 'action_submit':
-            record = request.env['hr.expense'].sudo().browse(int(post['id']))
+        expense_id = self._to_int(post.get('id'))
+        if expense_id and post.get('action_type') == 'action_submit':
+            record = request.env['hr.expense'].sudo().browse(expense_id)
             if not record.exists() or record.employee_id != self._employee():
                 raise AccessError(_('You can only submit your own expenses.'))
             record.action_submit()
@@ -43,8 +51,9 @@ class HrPortal(http.Controller):
             ('company_id', 'in', [request.env.company.id, False]),
             ('type', 'in', ['bank', 'cash']),
         ])
-        if post.get('id'):
-            record = request.env['hr.expense'].sudo().browse(int(post['id']))
+        expense_id_post = self._to_int(post.get('id'))
+        if expense_id_post:
+            record = request.env['hr.expense'].sudo().browse(expense_id_post)
             action = post.get('action_type')
             if action in ('action_approve', 'action_refuse', 'action_post', 'action_pay') and not self._can_manage_expense(record):
                 raise AccessError(_('Only expense managers can perform this action.'))
@@ -65,14 +74,16 @@ class HrPortal(http.Controller):
         if not employee.see_all_expenses:
             domain.append(('employee_id', '=', employee.id))
         limit = 100 if post else 30
-        if post.get('employee_id'):
-            domain.append(('employee_id', '=', int(post['employee_id'])))
+        employee_id = self._to_int(post.get('employee_id'))
+        if employee_id:
+            domain.append(('employee_id', '=', employee_id))
         if post.get('date_from'):
             domain.append(('date', '>=', post['date_from']))
         if post.get('date_to'):
             domain.append(('date', '<=', post['date_to']))
-        if post.get('id'):
-            record = request.env['hr.expense'].sudo().browse(int(post['id']))
+        expense_id = self._to_int(post.get('id'))
+        if expense_id:
+            record = request.env['hr.expense'].sudo().browse(expense_id)
             if not self._can_manage_expense(record):
                 raise AccessError(_('Only expense managers can approve/refuse expenses.'))
             if post.get('action_type') == 'action_approve':
@@ -87,7 +98,7 @@ class HrPortal(http.Controller):
     def hr_portal_expenses_create(self, **post):
         categories = request.env['product.product'].sudo().search([
             ('can_be_expensed', '=', True),
-            ('type', '=', 'service'),
+            ('detailed_type', '=', 'service'),
             ('company_id', 'in', [request.env.company.id, False]),
         ])
         taxes = request.env['account.tax'].sudo().search([

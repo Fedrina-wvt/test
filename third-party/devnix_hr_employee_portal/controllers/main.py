@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 import datetime
-import json
 import logging
 from math import atan2, cos, radians, sin, sqrt
 
@@ -44,6 +43,27 @@ class HrPortal(http.Controller):
     def _payroll_installed(self):
         return 'hr.payslip' in request.env and 'hr.payslip.run' in request.env
 
+    @staticmethod
+    def _to_int(value, default=False):
+        try:
+            return int(value)
+        except (TypeError, ValueError):
+            return default
+
+    @staticmethod
+    def _to_float(value, default=False):
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return default
+
+    def _attendance_payload(self, kwargs):
+        payload = request.jsonrequest if isinstance(request.jsonrequest, dict) else {}
+        payload.update(kwargs or {})
+        lat = payload.get('lat')
+        lng = payload.get('lng')
+        return payload, self._to_float(lat), self._to_float(lng)
+
     @http.route(['/portal'], type='http', auth='user', csrf=False, website=True)
     def hr_portal(self):
         return request.render('devnix_hr_employee_portal.home_page')
@@ -56,37 +76,52 @@ class HrPortal(http.Controller):
         return request.render('devnix_hr_employee_portal.attendance_check', {'records': attendance})
 
     @http.route(['/portal/attendance/check/create'], type='jsonrpc', auth='user', csrf=False, website=True)
-    def hr_portal_attendance_check_create(self):
-        post = json.loads(request.httprequest.data or '{}')
+    def hr_portal_attendance_check_create(self, **kwargs):
+        _, lat, lng = self._attendance_payload(kwargs)
         employee = self._employee()
-        lat = post.get('lat')
-        lng = post.get('lng')
         if employee.work_latitude and employee.work_longitude and lat and lng:
-            distance = haversine(float(employee.work_latitude), float(employee.work_longitude), float(lat), float(lng))
+            distance = haversine(float(employee.work_latitude), float(employee.work_longitude), lat, lng)
             if distance > 25:
                 return {'error': _("You're not in the correct location right now")}
+
+        open_attendance = request.env['hr.attendance'].sudo().search([
+            ('employee_id', '=', employee.id),
+            ('check_out', '=', False),
+        ], limit=1, order='id desc')
+        if open_attendance:
+            return {'error': _('You are already checked in.')}
+
         request.env['hr.attendance'].sudo().create({
             'employee_id': employee.id,
             'check_in': fields.Datetime.now(),
-            'latitude': lat,
-            'longitude': lng,
+            'in_latitude': lat or 0.0,
+            'in_longitude': lng or 0.0,
+            'latitude': str(lat) if lat else False,
+            'longitude': str(lng) if lng else False,
         })
         return {'success': True}
 
     @http.route(['/portal/attendance/check/check_out'], type='jsonrpc', auth='user', csrf=False, website=True)
-    def hr_portal_attendance_check_check_out(self, **post):
+    def hr_portal_attendance_check_check_out(self, **kwargs):
+        _, lat, lng = self._attendance_payload(kwargs)
         employee = self._employee()
-        lat = post.get('lat')
-        lng = post.get('lng')
         if employee.work_latitude and employee.work_longitude and lat and lng:
-            distance = haversine(float(employee.work_latitude), float(employee.work_longitude), float(lat), float(lng))
+            distance = haversine(float(employee.work_latitude), float(employee.work_longitude), lat, lng)
             if distance > 25:
                 return {'error': _("You're not in the correct location right now")}
+
         last_attendance = request.env['hr.attendance'].sudo().search([
             ('employee_id', '=', employee.id),
+            ('check_out', '=', False),
         ], limit=1, order='id desc')
-        if last_attendance:
-            last_attendance.check_out = fields.Datetime.now()
+        if not last_attendance:
+            return {'error': _('No open attendance found for checkout.')}
+
+        last_attendance.write({
+            'check_out': fields.Datetime.now(),
+            'out_latitude': lat or 0.0,
+            'out_longitude': lng or 0.0,
+        })
         return {'success': True}
 
     @http.route(['/portal/attendance/my'], type='http', auth='user', csrf=False, website=True)
@@ -100,8 +135,9 @@ class HrPortal(http.Controller):
     def hr_portal_attendance_all(self, **post):
         domain = []
         limit = 100 if post else 30
-        if post.get('employee_id'):
-            domain.append(('employee_id', '=', int(post['employee_id'])))
+        employee_id = self._to_int(post.get('employee_id'))
+        if employee_id:
+            domain.append(('employee_id', '=', employee_id))
         if post.get('date_from'):
             domain.append(('check_in', '>=', post['date_from']))
         if post.get('date_to'):
@@ -121,16 +157,18 @@ class HrPortal(http.Controller):
     def hr_portal_leaves_all(self, **post):
         domain = []
         limit = 100 if post else 30
-        if post.get('employee_id'):
-            domain.append(('employee_id', '=', int(post['employee_id'])))
+        employee_id = self._to_int(post.get('employee_id'))
+        if employee_id:
+            domain.append(('employee_id', '=', employee_id))
         if post.get('date_from'):
             domain.append(('request_date_from', '>=', post['date_from']))
         if post.get('date_to'):
             domain.append(('request_date_to', '<=', post['date_to']))
-        if post.get('id') and post.get('action_type') == 'action_approve':
+        leave_id = self._to_int(post.get('id'))
+        if leave_id and post.get('action_type') == 'action_approve':
             if not self._is_hr_manager():
                 raise AccessError(_('Only HR/Managers can approve leaves.'))
-            request.env['hr.leave'].sudo().browse(int(post['id'])).action_approve()
+            request.env['hr.leave'].sudo().browse(leave_id).action_approve()
         records = request.env['hr.leave'].sudo().search(domain, limit=limit, order='id desc')
         employees = request.env['hr.employee'].sudo().search([])
         return request.render('devnix_hr_employee_portal.leaves_all', {'records': records, 'employees': employees, 'post': post})
@@ -176,7 +214,8 @@ class HrPortal(http.Controller):
         if post.get('date_to'):
             domain.append(('date_end', '<=', post['date_to']))
         if post.get('request_type') == 'generate_payslips':
-            batch = request.env['hr.payslip.run'].sudo().browse(int(post['id']))
+            batch_id = self._to_int(post.get('id'))
+            batch = request.env['hr.payslip.run'].sudo().browse(batch_id)
             wizard = request.env['hr.payslip.employees'].with_context(active_id=batch.id).sudo().create({
                 'employee_ids': [(6, 0, batch.emp_ids.ids)]
             })
@@ -202,11 +241,15 @@ class HrPortal(http.Controller):
             emp_ids = [int(v) for v in request.httprequest.form.getlist('emp_ids') if v]
             department_ids = [int(v) for v in request.httprequest.form.getlist('department_ids') if v]
             nationality_ids = [int(v) for v in request.httprequest.form.getlist('nationality_ids') if v]
-            domain = [('id', 'in', emp_ids)]
+
+            domain = []
+            if emp_ids:
+                domain.append(('id', 'in', emp_ids))
             if department_ids:
-                domain = ['|'] + domain + [('department_id', 'in', department_ids)]
+                domain.append(('department_id', 'in', department_ids))
             if nationality_ids:
-                domain = ['|'] + domain + [('country_id', 'in', nationality_ids)]
+                domain.append(('country_id', 'in', nationality_ids))
+
             vals = dict(post)
             vals['emp_ids'] = [(6, 0, request.env['hr.employee'].sudo().search(domain).ids)]
             vals.pop('department_ids', None)
@@ -251,8 +294,9 @@ class HrPortal(http.Controller):
             raise AccessError(_('Only payroll/HR managers can view all payslips.'))
         domain = []
         limit = 100 if post else 30
-        if post.get('employee_id'):
-            domain.append(('employee_id', '=', int(post['employee_id'])))
+        employee_id = self._to_int(post.get('employee_id'))
+        if employee_id:
+            domain.append(('employee_id', '=', employee_id))
         if post.get('date_from'):
             domain.append(('date_from', '>=', post['date_from']))
         if post.get('date_to'):

@@ -6,7 +6,7 @@ from math import atan2, cos, radians, sin, sqrt
 
 from odoo import _, fields, http
 from odoo.addons.web.controllers.home import Home as WebHome
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.http import request
 
 _logger = logging.getLogger(__name__)
@@ -28,7 +28,18 @@ class CustomHome(WebHome):
 
 class HrPortal(http.Controller):
     def _employee(self):
-        return request.env.user.employee_id
+        employee = request.env.user.employee_id
+        if not employee:
+            raise AccessError(_('No employee profile is linked to this user.'))
+        return employee
+
+    def _is_hr_manager(self):
+        user = request.env.user
+        return user.has_group('hr.group_hr_user') or user.has_group('hr_holidays.group_hr_holidays_manager')
+
+    def _can_manage_payroll(self):
+        user = request.env.user
+        return user.has_group('hr_payroll.group_hr_payroll_manager') or self._is_hr_manager()
 
     def _payroll_installed(self):
         return 'hr.payslip' in request.env and 'hr.payslip.run' in request.env
@@ -117,6 +128,8 @@ class HrPortal(http.Controller):
         if post.get('date_to'):
             domain.append(('request_date_to', '<=', post['date_to']))
         if post.get('id') and post.get('action_type') == 'action_approve':
+            if not self._is_hr_manager():
+                raise AccessError(_('Only HR/Managers can approve leaves.'))
             request.env['hr.leave'].sudo().browse(int(post['id'])).action_approve()
         records = request.env['hr.leave'].sudo().search(domain, limit=limit, order='id desc')
         employees = request.env['hr.employee'].sudo().search([])
@@ -154,6 +167,8 @@ class HrPortal(http.Controller):
     def hr_portal_payroll_all_batches(self, **post):
         if not self._payroll_installed():
             raise UserError(_('Payroll module is not installed.'))
+        if not self._can_manage_payroll():
+            raise AccessError(_('Only payroll/HR managers can access payroll batches.'))
         domain = []
         limit = 100 if post else 30
         if post.get('date_from'):
@@ -178,6 +193,8 @@ class HrPortal(http.Controller):
     def hr_portal_payroll_create(self, **post):
         if not self._payroll_installed():
             raise UserError(_('Payroll module is not installed.'))
+        if not self._can_manage_payroll():
+            raise AccessError(_('Only payroll/HR managers can create payroll batches.'))
         employees = request.env['hr.employee'].sudo().search([])
         departments = request.env['hr.department'].sudo().search([])
         nationalities = request.env['res.country'].sudo().search([])
@@ -220,12 +237,18 @@ class HrPortal(http.Controller):
         if not self._payroll_installed():
             raise UserError(_('Payroll module is not installed.'))
         record = request.env['hr.payslip'].sudo().browse(int(id))
+        if not record.exists():
+            raise UserError(_('Payslip not found.'))
+        if not self._can_manage_payroll() and record.employee_id != self._employee():
+            raise AccessError(_('You are not allowed to view this payslip.'))
         return request.render('devnix_hr_employee_portal.payroll_view', {'record': record})
 
     @http.route(['/portal/payroll/all', '/portal/payroll/batch/<id>'], type='http', auth='user', csrf=False, website=True)
     def hr_portal_payroll_all(self, id=False, **post):
         if not self._payroll_installed():
             raise UserError(_('Payroll module is not installed.'))
+        if not self._can_manage_payroll():
+            raise AccessError(_('Only payroll/HR managers can view all payslips.'))
         domain = []
         limit = 100 if post else 30
         if post.get('employee_id'):

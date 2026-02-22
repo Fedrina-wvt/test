@@ -1,23 +1,40 @@
 # -*- coding: utf-8 -*-
 import base64
 
-from odoo import fields, http
+from odoo import _, fields, http
+from odoo.exceptions import AccessError, UserError
 from odoo.http import request
 
 
 class HrPortal(http.Controller):
+    def _employee(self):
+        employee = request.env.user.employee_id
+        if not employee:
+            raise AccessError(_('No employee profile is linked to this user.'))
+        return employee
+
+    def _can_manage_expense(self, expense):
+        return bool(expense and expense.sheet_id and expense.sheet_id.portal_can_approve())
+
     @http.route(['/portal/expenses/my'], type='http', auth='user', csrf=False, website=True)
     def hr_portal_expenses_my(self, **post):
         records = request.env['hr.expense'].sudo().search([
-            ('employee_id', '=', request.env.user.employee_id.id),
+            ('employee_id', '=', self._employee().id),
         ], limit=30, order='id desc')
         if post.get('id') and post.get('action_type') == 'action_submit':
-            request.env['hr.expense'].sudo().browse(int(post['id'])).action_submit()
+            record = request.env['hr.expense'].sudo().browse(int(post['id']))
+            if not record.exists() or record.employee_id != self._employee():
+                raise AccessError(_('You can only submit your own expenses.'))
+            record.action_submit()
         return request.render('devnix_hr_employee_portal_expenses.expenses_my', {'records': records})
 
     @http.route(['/portal/expenses/details/<expense_id>'], type='http', auth='user', csrf=False, website=True)
     def hr_portal_expenses_details(self, expense_id, **post):
         record = request.env['hr.expense'].sudo().browse(int(expense_id))
+        if not record.exists():
+            raise UserError(_('Expense not found.'))
+        if record.employee_id != self._employee() and not self._can_manage_expense(record):
+            raise AccessError(_('You are not allowed to access this expense.'))
         journals = request.env['account.journal'].sudo().search([
             ('company_id', 'in', [request.env.company.id, False]),
             ('type', '=', 'purchase'),
@@ -29,6 +46,8 @@ class HrPortal(http.Controller):
         if post.get('id'):
             record = request.env['hr.expense'].sudo().browse(int(post['id']))
             action = post.get('action_type')
+            if action in ('action_approve', 'action_refuse', 'action_post', 'action_pay') and not self._can_manage_expense(record):
+                raise AccessError(_('Only expense managers can perform this action.'))
             if action == 'action_approve':
                 record.action_approve()
             elif action == 'action_refuse':
@@ -41,7 +60,10 @@ class HrPortal(http.Controller):
 
     @http.route(['/portal/expenses/all'], type='http', auth='user', csrf=False, website=True)
     def hr_portal_expenses_all(self, **post):
+        employee = self._employee()
         domain = [('state', 'in', ['submitted', 'approved', 'posted', 'paid', 'in_payment'])]
+        if not employee.see_all_expenses:
+            domain.append(('employee_id', '=', employee.id))
         limit = 100 if post else 30
         if post.get('employee_id'):
             domain.append(('employee_id', '=', int(post['employee_id'])))
@@ -51,6 +73,8 @@ class HrPortal(http.Controller):
             domain.append(('date', '<=', post['date_to']))
         if post.get('id'):
             record = request.env['hr.expense'].sudo().browse(int(post['id']))
+            if not self._can_manage_expense(record):
+                raise AccessError(_('Only expense managers can approve/refuse expenses.'))
             if post.get('action_type') == 'action_approve':
                 record.action_approve()
             elif post.get('action_type') == 'action_refuse':

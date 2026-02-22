@@ -101,16 +101,16 @@
                             <span>Payroll</span>
                         </a>
                         <ul class="sidebar-submenu">
-                            <li groups="hr_payroll.group_hr_payroll_manager">
+                            <li groups="hr.group_hr_manager">
                                 <a class="submenu-title" href="/portal/payroll/create">Create Payroll Batch</a>
                             </li>
-                            <li groups="hr_payroll.group_hr_payroll_manager">
+                            <li groups="hr.group_hr_manager">
                                 <a class="submenu-title" href="/portal/payroll/all_batches">Payroll Batches</a>
                             </li>
                             <li>
                                 <a class="submenu-title" href="/portal/payroll/my">My Payrolls</a>
                             </li>
-                            <li groups="hr_payroll.group_hr_payroll_manager">
+                            <li groups="hr.group_hr_manager">
                                 <a class="submenu-title" href="/portal/payroll/all">All Payrolls</a>
                             </li>
                         </ul>

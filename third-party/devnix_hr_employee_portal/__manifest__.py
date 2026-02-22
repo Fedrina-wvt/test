@@ -7,7 +7,7 @@
     "website": "https://devnix.solutions",
     "support": "info@devnix.solutions",
     'version': '19.0.1.0.0',
-    'depends': ['base', 'hr', 'web', 'website','hr_holidays','hr_attendance','hr_payroll'],
+    'depends': ['base', 'hr', 'web', 'website', 'hr_holidays', 'hr_attendance'],
     "images": ['static/description/Banner.png'],
     "price": 250,
     "currency": "USD",

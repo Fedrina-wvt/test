@@ -1,4 +1,4 @@
-from odoo import models, fields, api
+from odoo import fields, models
 
 
 class HrEmployee(models.Model):
@@ -20,10 +20,3 @@ class HrAttendance(models.Model):
 
     latitude = fields.Char(string="Latitude")
     longitude = fields.Char(string="Longitude")
-
-
-class HrPayslipRun(models.Model):
-    _inherit = 'hr.payslip.run'
-
-    emp_ids = fields.Many2many('hr.employee', string="Latitude")
-

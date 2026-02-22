@@ -1,0 +1,115 @@
+<odoo>
+    <record id="hr_incident_form_view" model="ir.ui.view">
+        <field name="name">Incident Form View</field>
+        <field name="model">hr.incident</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_validate"
+                        type="object"
+                        string="Validate"
+                        class="btn-primary"
+                        icon="fa-check"
+                        invisible="state != 'draft'"
+                    />
+
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        class="btn-secondary"
+                        invisible="state == 'cancel'"
+                    />
+
+                    <button
+                        name="action_draft"
+                        type="object"
+                        string="Set to Draft"
+                        class="btn-secondary"
+                        invisible="state != 'cancel'"
+                    />
+
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field name="name" placeholder="e.g. INC001" readonly="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date" readonly="state == 'validate'" />
+                            <field name="employee_id" readonly="state == 'validate'" />
+                            <field name="location" readonly="state == 'validate'" />
+                            <field
+                                name="is_police_report"
+                                readonly="state == 'validate'"
+                            />
+                        </group>
+                        <group>
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                            <field name="description" readonly="state == 'validate'" />
+                            <field name="injuries" readonly="state == 'validate'" />
+                            <field name="actions" readonly="state == 'validate'" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="parties" string="Parties Involved">
+                            <field
+                                name="parties_ids"
+                                nolabel="1"
+                                readonly="state == 'validate'"
+                            >
+                                <list editable="top">
+                                    <field name="name" />
+                                    <field name="mobile" />
+                                    <field name="address" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_incident_list_view" model="ir.ui.view">
+        <field name="name">Incident list View</field>
+        <field name="model">hr.incident</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="employee_id" />
+                <field name="date" />
+                <field name="description" optional="hide" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_incident_action" model="ir.actions.act_window">
+        <field name="name">Incident/Accident</field>
+        <field name="res_model">hr.incident</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create Incident / Accident
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_hr_incident"
+        parent="hr.menu_hr_root"
+        name="Incidents"
+        action="hr_incident_action"
+        sequence="99"
+    />
+</odoo>

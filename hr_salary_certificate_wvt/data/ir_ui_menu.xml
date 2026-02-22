@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record
+        id="hr_salary_certificate.menu_hr_recruitment_config_certificates"
+        model="ir.ui.menu"
+    >
+        <field
+            name="groups_id"
+            eval="[(4, ref('hr_contract.group_hr_contract_employee_manager'))]"
+        />
+    </record>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template
+        id="leaves_create"
+        inherit_id="devnix_hr_employee_portal.leaves_create"
+        name="Create Leave"
+    >
+        <xpath expr="//form" position="attributes">
+            <attribute name="enctype">multipart/form-data</attribute>
+            <attribute name="method">post</attribute> <!-- make sure it's POST -->
+        </xpath>
+        <xpath expr="//form/div[last()]" position="before">
+            <div class="row">
+                <div class="col">
+                    <div class="mb-3 row">
+                        <label class="col-sm-3">Attachments</label>
+                        <div class="col-sm-9">
+                            <input
+                                type="file"
+                                t-ref="uploadFileInput"
+                                class="form-control"
+                                name="attachments"
+                                multiple="multiple"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+
+    </template>
+</odoo>

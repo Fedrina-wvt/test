@@ -1,0 +1,8 @@
+[submodule "submodules/server-auth"]
+	path = submodules/server-auth
+	url = git@github.com:OCA/server-auth.git
+	branch = 19.0
+[submodule "submodules/server-tools"]
+	path = submodules/server-tools
+	url = git@github.com:OCA/server-tools.git
+	branch = 19.0

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record
+        id="hr_salary_certificate.access_salary_certificate_master"
+        model="ir.model.access"
+    >
+        <field name="group_id" ref="hr_contract.group_hr_contract_employee_manager" />
+    </record>
+</odoo>

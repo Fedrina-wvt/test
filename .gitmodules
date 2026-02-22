@@ -1,0 +1,4 @@
+[submodule "submodules/server-auth"]
+	path = submodules/server-auth
+	url = git@github.com:OCA/server-auth.git
+	branch = 18.0

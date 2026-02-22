@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_incident_user,hr.incident.user,model_hr_incident,hr.group_hr_user,1,1,1,0
+access_hr_incident_manager,hr.incident.manager,model_hr_incident,hr.group_hr_manager,1,1,1,1
+access_hr_incident_parties_user,hr.incident.parties.user,model_hr_incident_parties,hr.group_hr_user,1,1,1,0
+access_hr_incident_parties_manager,hr.incident.parties.manager,model_hr_incident_parties,hr.group_hr_manager,1,1,1,1

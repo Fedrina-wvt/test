@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="hr_work_territory_tree_view" model="ir.ui.view">
+        <field name="name">hr.work.territory.view.list</field>
+        <field name="model">hr.work.territory</field>
+        <field name="arch" type="xml">
+            <list string="Work Territory" editable="top">
+                <field name="active" column_invisible="True" />
+                <field name="name" />
+                <field name="address_ids" widget="many2many_tags" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+    <record id="hr_work_territory_action" model="ir.actions.act_window">
+        <field name="name">Work Territory</field>
+        <field name="res_model">hr.work.territory</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new work territory
+            </p>
+        </field>
+    </record>
+    <menuitem
+        id="menu_hr_work_territory"
+        action="hr_work_territory_action"
+        parent="hr.menu_config_employee"
+        sequence="1"
+        groups="hr.group_hr_user"
+    />
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="incident_my" name="My Reports">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Incidents/Accidents Reports'" />
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Report of <t t-esc="request.env.user.name" /></h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog" />
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card" />
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="dt-ext table-responsive">
+                            <table class="display" id="export-button">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Reference</th>
+                                        <th scope="col">Date</th>
+                                        <th scope="col">Employee</th>
+                                        <th scope="col">Type</th>
+                                        <th scope="col">Description</th>
+                                        <th scope="col">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="records" t-as="item">
+                                        <tr>
+                                            <td><span t-field="item.name" /></td>
+                                            <td><span
+                                                    t-field="item.employee_id.name"
+                                                /></td>
+                                            <td><span t-field="item.date" /></td>
+                                            <td><span t-field="item.type" /></td>
+                                            <td><span t-field="item.description" /></td>
+                                            <td><span t-field="item.state" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

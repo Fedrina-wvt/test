@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="home_page">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Home'" />
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Welcome to Water Vision Technology Portal!</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            Portal Features:
+                        </p>
+                        <ul>
+                            <li>View employees</li>
+                            <li>Attendance: Check in / out </li>
+                            <li>Leaves: Create new leave request / track leave approval status</li>
+                            <li>Payroll: View your payslip details</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

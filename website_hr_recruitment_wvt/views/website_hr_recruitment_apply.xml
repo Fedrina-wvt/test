@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="apply" inherit_id="website_hr_recruitment.apply">
+        <xpath expr="//input[@id='recruitment4']/../../.." position="after">
+            <div
+                class="col-12 mb-0 py-2 s_website_form_field s_website_form_required"
+                data-type="char"
+                data-name="Field"
+            >
+                <div class="row s_col_no_resize s_col_no_bgcolor">
+                    <label
+                        class="col-4 col-sm-auto s_website_form_label"
+                        style="width: 200px"
+                        for="recruitment_fb"
+                    >
+                        <span
+                            class="s_website_form_label_content"
+                        >Facebook Profile</span>
+                    </label>
+                    <div class="col-sm">
+                        <i class="fa fa-facebook fa-2x o_linkedin_icon" />
+                        <input
+                            id="recruitment_fb"
+                            type="text"
+                            class="form-control s_website_form_input pl64"
+                            placeholder="e.g. https://www.facebook.com/fpodoo"
+                            style="padding-inline-start: calc(40px + 0.375rem)"
+                            name="facebook_profile"
+                            data-fill-with="facebook_profile"
+                        />
+                        <div
+                            class="alert alert-warning mt-2 d-none"
+                            id="linkedin-message"
+                        />
+                    </div>
+                </div>
+            </div>
+            <div
+                class="col-12 mb-0 py-2 s_website_form_field s_website_form_required"
+                data-type="char"
+                data-name="Field"
+            >
+                <div class="row s_col_no_resize s_col_no_bgcolor">
+                    <label
+                        class="col-4 col-sm-auto s_website_form_label"
+                        style="width: 200px"
+                        for="recruitment_ig"
+                    >
+                        <span
+                            class="s_website_form_label_content"
+                        >Instagram Profile</span>
+                    </label>
+                    <div class="col-sm">
+                        <i class="fa fa-instagram fa-2x o_linkedin_icon" />
+                        <input
+                            id="recruitment_ig"
+                            type="text"
+                            class="form-control s_website_form_input pl64"
+                            placeholder="e.g. https://www.instagram.com/fpodoo"
+                            style="padding-inline-start: calc(40px + 0.375rem)"
+                            name="instagram_profile"
+                            data-fill-with="instagram_profile"
+                        />
+                        <div
+                            class="alert alert-warning mt-2 d-none"
+                            id="linkedin-message"
+                        />
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="maintenance_my" name="My Maintenance">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Maintenance Requests'" />
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Maintenance of <t t-esc="request.env.user.name" /></h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog" />
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card" />
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="dt-ext table-responsive">
+                            <table class="display" id="export-button">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Date</th>
+                                        <th scope="col">Subject</th>
+                                        <th scope="col">Equipment</th>
+                                        <th scope="col">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="records" t-as="item">
+                                        <tr>
+                                            <td><t t-esc="item.request_date" /></td>
+                                            <td><t t-esc="item.name" /></td>
+                                            <td><span
+                                                    t-field="item.equipment_id.name"
+                                                /></td>
+                                            <td><span
+                                                    t-field="item.stage_id.name"
+                                                /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

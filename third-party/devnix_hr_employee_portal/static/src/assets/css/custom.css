@@ -1,0 +1,18 @@
+/*body{
+    direction: rtl !important;
+}*/
+.social-profile{
+    background-image: unset !important;
+}
+.right-border{
+    border-left: 1px solid #eee;
+}
+.sidebar-link{
+    color: #fff !important;
+}
+.hide_field{
+    display: none;
+}
+.leave_options{
+    display: none;
+}

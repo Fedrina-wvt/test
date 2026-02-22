@@ -35,7 +35,7 @@
                         <t t-if="record.sheet_id.state == 'approve'">
                             <form method="post" style="width: 50%">
                                 <input type="hidden" name="id" t-att-value="record.id" />
-                                <input type="hidden" name="action_type" value="action_refuse_expense_sheets" />
+                                <input type="hidden" name="action_type" value="action_refuse" />
                                 <button type="submit" class="btn btn-primary">Refuse</button>
                             </form>
                             <hr/>
@@ -128,7 +128,7 @@
                             <hr/>
                             <form method="post">
                                 <input type="hidden" name="id" t-att-value="record.id" />
-                                <input type="hidden" name="action_type" value="action_sheet_move_create" />
+                                <input type="hidden" name="action_type" value="action_post" />
 
                                 <div class="row">
                                     <div class="col">
@@ -155,7 +155,7 @@
                             <hr/>
                             <form method="post">
                                 <input type="hidden" name="id" t-att-value="record.id" />
-                                <input type="hidden" name="action_type" value="action_register_payment" />
+                                <input type="hidden" name="action_type" value="action_pay" />
 
                                 <div class="row">
                                     <div class="col">

@@ -55,14 +55,14 @@
                                                 <t t-if="not item.sheet_id">
                                                     <form method="post">
                                                         <input type="hidden" name="id" t-att-value="item.id" />
-                                                        <input type="hidden" name="action_type" value="action_submit_expenses" />
+                                                        <input type="hidden" name="action_type" value="action_submit" />
                                                         <button type="submit" class="btn btn-primary">Create Report</button>
                                                     </form>
                                                 </t>
                                                 <t t-if="item.sheet_id and item.sheet_id.state == 'draft'">
                                                     <form method="post">
                                                         <input type="hidden" name="id" t-att-value="item.id" />
-                                                        <input type="hidden" name="action_type" value="action_submit_sheet" />
+                                                        <input type="hidden" name="action_type" value="action_submit" />
                                                         <button type="submit" class="btn btn-primary">Submit To Manager</button>
                                                     </form>
                                                 </t>

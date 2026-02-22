@@ -77,12 +77,12 @@
                                                     <t t-if="item.sheet_id.state == 'submit'">
                                                         <form method="post" style="width: 50%">
                                                             <input type="hidden" name="id" t-att-value="item.id" />
-                                                            <input type="hidden" name="action_type" value="action_approve_expense_sheets" />
+                                                            <input type="hidden" name="action_type" value="action_approve" />
                                                             <button type="submit" class="btn btn-sm btn-primary">Approve</button>
                                                         </form>
                                                         <form method="post" style="width: 50%">
                                                             <input type="hidden" name="id" t-att-value="item.id" />
-                                                            <input type="hidden" name="action_type" value="action_refuse_expense_sheets" />
+                                                            <input type="hidden" name="action_type" value="action_refuse" />
                                                             <button type="submit" class="btn btn-sm btn-primary">Refuse</button>
                                                         </form>
                                                     </t>

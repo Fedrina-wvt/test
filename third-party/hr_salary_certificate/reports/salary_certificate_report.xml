@@ -1,0 +1,127 @@
+<odoo>
+    <template id="custom_1_external_layout_standard">
+        <div class="header" style="width:100%;"> 
+        </div>
+        <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <t t-out="0"/>
+        </div>
+        <div t-attf-class="footer" style="padding-top:5px;">
+        </div>
+    </template>
+    <template id="custom_1_externl_layout">
+        <t t-if="not o">
+            <t t-set="o" t-value="doc"/>
+        </t>
+        <t t-if="not company">
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="else">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+        <t t-call="hr_salary_certificate.custom_1_external_layout_standard"><t t-out="0"/></t>
+    </template>
+    <template id="report_salary_certificate_document">
+        <t t-call="hr_salary_certificate.custom_1_externl_layout">
+            <div class="page">
+                <div class="oe_structure"/>
+                <div class="container">
+                    <br/>
+                    <h2 class="mt-4" style="text-align:center;color:black;"><u>Salary Certificate</u></h2>
+                    <div class="content" style="width:100%;color:black;">
+                        <span style="font-size:18px;font-family: 'Times New Roman', Times, serif !important;">
+                            <t t-if="doc.issued_date">
+                                <span t-field="doc.issued_date"/>
+                            </t>
+                        </span>
+                        <p></p>
+                        <span style="font-size:18px;font-family: 'Times New Roman', Times, serif !important;">
+                            To Whom It May Concern,
+                        </span>
+                        <p></p>
+                        <span style="font-size:18px;font-family: 'Times New Roman', Times, serif !important;">
+                            This is to certify that <span t-field='doc.empl_id.name'/>, <span t-field='doc.empl_id.job_id.name'/> at <span t-field='doc.company_id.name'/>, <span t-field='doc.company_id.partner_id.country_id.name'/> has been
+                        </span>
+                        <span style="font-size:18px;font-family: 'Times New Roman', Times, serif !important;">
+                            working with our firm since <span t-field="doc.date_of_joining"/> and is currently employed with us.
+                        </span>
+                        <p></p>
+                        <span style="font-size:18px;font-family: 'Times New Roman', Times, serif !important;">
+                            As per our records, the salary of <span t-field='doc.empl_id.name'/> is <span t-field='doc.currency_id.name'/> <span t-field="doc.salary"/> per month. The salary is paid on a
+                        </span>
+                        <span style="font-size:18px;font-family: 'Times New Roman', Times, serif !important;">
+                            monthly basis, and the employee is entitled to all the benefits and allowances provided by
+                        </span>
+                        <span style="font-size:18px;font-family: 'Times New Roman', Times, serif !important;">
+                            the company.
+                        </span>
+                        <p></p>
+                        <span style="font-size:18px;font-family: 'Times New Roman', Times, serif !important;">
+                            This certificate is being issued at the request of the employee for <span t-field='doc.purpose_of_certificate'/>. 
+                            We assure you that the information provided in this certificate is accurate to
+                        </span>
+                        <span style="font-size:18px;font-family: 'Times New Roman', Times, serif !important;">
+                            the best of our knowledge.
+                        </span>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 20px; color: black;">
+                        <p style="font-size:18px;font-family: 'Times New Roman', Times, serif;">
+                            Thank you.
+                        </p>
+                    </div>
+                    <!-- Right-aligned Thank You and Signature Section -->
+                    <div style="text-align: right; margin-top: 20px; color: black; margin-top:60px;">
+                        <p style="font-size:18px;font-family: 'Times New Roman', Times, serif;">
+                            <b>Sincerely,</b>
+                        </p>
+                        <t t-if="doc.director_id.gender == 'male'">
+                            <span style="font-size:18px;font-family: 'Times New Roman', Times, serif;">Mr.</span>
+                        </t>
+                        <span t-field="doc.director_id" style="font-size:18px;font-family: 'Times New Roman', Times, serif;"></span>
+                        <br/>
+                        <t t-if="doc.director_id.job_id.name">
+                            <span t-esc="doc.director_id.job_id.name" style="font-size:18px;font-family: 'Times New Roman', Times, serif;"></span>
+                            <br/>
+                        </t>
+                        <t t-if="doc.company_id.name">
+                            <span style="font-size:18px;font-family: 'Times New Roman', Times, serif;" t-esc="doc.company_id.name"/>
+                            <br/>
+                        </t>
+                        <span style="font-size:18px;font-family: 'Times New Roman', Times, serif;">
+                            <t t-if="doc.company_id.partner_id.state_id.name">
+                                <t t-esc="doc.company_id.partner_id.state_id.name"/>,
+                            </t>
+                            <t t-if="doc.company_id.partner_id.country_id.name">
+                                <t t-esc="doc.company_id.partner_id.country_id.name"/>,
+                            </t>
+                        </span>
+                    </div>
+                </div>
+                <div class="oe_structure"/>
+            </div>
+        </t>
+    </template>
+    <template id="report_salary_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="hr_salary_certificate.report_salary_certificate_document" />
+            </t>
+        </t>
+    </template>
+    <record id="action_report_salary_certificate_letter" model="ir.actions.report">
+        <field name="name">Salary Certificate</field>
+        <field name="model">salary.certificate.master</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_salary_certificate.report_salary_certificate</field>
+        <field name="report_file">hr_salary_certificate.report_salary_certificate</field>
+        <field name="print_report_name">'Salary-Certificate - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_salary_certificate_master"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="hr_salary_certificate.salary_certificate_paper_format"/>
+    </record>
+</odoo>

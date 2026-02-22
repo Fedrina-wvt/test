@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template
+        id="payroll_my"
+        inherit_id="devnix_hr_employee_portal.payroll_my"
+        name="My Payroll"
+    >
+        <xpath
+            expr="//a[contains(@t-att-href, '/portal/payroll/view/')]"
+            position="after"
+        >
+            <a
+                t-att-href="'/portal/payroll/download?payroll_id=%s&amp;action_type=hr_payroll.action_report_payslip' % item.id"
+                class="btn btn-primary"
+            >
+                Download
+            </a>
+        </xpath>
+    </template>
+</odoo>

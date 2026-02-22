@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="maintenance_create" name="Create Maintenance">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Maintenance: Create Request'" />
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Create Maintenance Request</h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog" />
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card" />
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body custom-inputs">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <form method="post" enctype="multipart/form-data">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Date</label>
+                                                <div class="col-sm-9">
+                                                    <input
+                                                        class="form-control"
+                                                        type="date"
+                                                        name="request_date"
+                                                        t-att-value="today_formatted_date"
+                                                        readonly="readonly"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label
+                                                    class="col-sm-3"
+                                                >Description</label>
+                                                <div class="col-sm-9">
+                                                    <input
+                                                        class="form-control"
+                                                        type="text"
+                                                        name="name"
+                                                        placeholder="Type your title in Placeholder"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label
+                                                    class="col-sm-3"
+                                                >Equipment</label>
+                                                <div class="col-sm-9">
+                                                    <select
+                                                        class="form-control"
+                                                        name="equipment_id"
+                                                        required="True"
+                                                    >
+                                                        <option
+                                                            value=""
+                                                        >- Select -</option>
+                                                        <t
+                                                            t-foreach="categories"
+                                                            t-as="item"
+                                                        >
+                                                            <option
+                                                                t-att-value="item.id"
+                                                            >
+                                                                <t t-esc="item.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Notes</label>
+                                                <div class="col-sm-9">
+                                                    <textarea
+                                                        name="description"
+                                                        class="form-control"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3">
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-primary"
+                                                >Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

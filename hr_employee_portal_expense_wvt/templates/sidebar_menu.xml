@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template
+        id="sidebar_menu"
+        name="My Portal"
+        inherit_id="hr_employee_portal_wvt.sidebar_menu"
+    >
+        <!-- Add name to Attendance -->
+        <xpath
+            expr="//a[@href='/portal/expenses/create']/../../.."
+            position="attributes"
+        >
+            <attribute name="name">expense_menu</attribute>
+        </xpath>
+
+        <xpath expr="//li[@name='expense_menu']" position="attributes">
+            <attribute name="t-if">request.env.user.portal_expense</attribute>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,182 @@
+<odoo>
+    <template id="hr_salary_certificate.report_salary_certificate">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="web.external_layout">
+                <t t-call="web.html_container">
+                    <div class="page">
+                        <div class="container">
+                            <t
+                                t-call="hr_salary_certificate_wvt.report_salary_certificate_top"
+                            />
+                            <t
+                                t-if="doc.type == 'salary_transfer'"
+                                t-call="hr_salary_certificate_wvt.report_salary_transfer_doc"
+                            />
+                            <t
+                                t-else=""
+                                t-call="hr_salary_certificate_wvt.report_salary_certificate_doc"
+                            />
+
+                            <div style="margin-top: 100px" name="signature">
+                                <div>
+                                    <strong>Yours sincerely,</strong>
+                                </div>
+                                <div>
+                                    <img
+                                        t-if="doc.director_id.user_id.sign_signature"
+                                        t-att-src="image_data_uri(doc.director_id.user_id.sign_signature)"
+                                        style="max-height: 4cm; max-width: 8cm;"
+                                    />
+                                </div>
+                                <div>
+                                    <strong><span
+                                            t-field="doc.director_id.name"
+                                        >Oscar Morgan</span></strong><br />
+                                    <span
+                                        t-field="doc.director_id.job_id.name"
+                                    />, <span t-field="doc.company_id.name" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_salary_certificate_top">
+        <div
+            name="title"
+            style="text-align:center; font-family: 'Times New Roman', serif; margin-top: 50px"
+        >
+            <br />
+            <h2>
+                <span
+                    class="text-uppercase"
+                    t-if="doc.type == 'salary_cert'"
+                >Salary Certificate</span>
+                <span
+                    class="text-uppercase"
+                    t-if="doc.type == 'salary_transfer'"
+                >Salary Transfer Certificate</span>
+            </h2>
+        </div>
+        <div
+            name="top-body"
+            style="margin-top: 30px; font-size: 16px; font-family: 'Times New Roman', serif; color: black;"
+        >
+            <p>
+                <strong>Date:</strong>
+                <t t-if="doc.issued_date">
+                    <span t-field="doc.issued_date" />
+                </t>
+            </p>
+
+            <p><b>To Whom It May Concern:</b></p>
+        </div>
+    </template>
+
+    <template id="report_salary_certificate_doc">
+        <div name="salary_certificate_body">
+            <p>
+                This is to certify that
+                <span t-if="doc.empl_id.gender == 'male'">Mr. </span>
+                <span t-elif="doc.empl_id.gender == 'female'">Ms. </span>
+                <b><span t-field="doc.empl_id.name" /></b>, bearing a/an
+                <t t-if="doc.nationality">
+                    <span t-esc="doc.nationality" />
+                </t>
+                <t t-if="doc.empl_id.passport_id">
+                    passport number <span
+                        t-esc="doc.empl_id.passport_id"
+                    /> , is currently employed with
+                </t>
+                <span t-field="doc.company_id.name" /> as a
+                <span t-field="doc.empl_id.job_id.name" />.
+            </p>
+
+            <p>
+                The monthly salary amounts to
+                <span t-field="doc.currency_id.symbol" />
+                <span t-field="doc.salary" /> <span
+                    t-if="doc.is_admin"
+                > , inclusive of allowances</span>.
+                <span t-if="not doc.is_admin">
+                    Additionally, our organization provides
+                    <span t-if="doc.empl_id.gender == 'male'">him </span>
+                    <span t-elif="doc.empl_id.gender == 'female'">her </span>
+                    accommodation and transportation facilities.
+                </span>
+            </p>
+
+            <p>
+                This certificate is provided to facilitate the opening of a bank account on
+                <span t-if="doc.empl_id.gender == 'male'">his </span>
+                <span t-elif="doc.empl_id.gender == 'female'">her </span> behalf.
+            </p>
+        </div>
+    </template>
+
+    <template id="report_salary_transfer_doc">
+        <div name="salary_certificate_body">
+            <p>
+                This is to certify that
+                <span t-if="doc.empl_id.gender == 'male'">Mr. </span>
+                <span t-elif="doc.empl_id.gender == 'female'">Ms. </span>
+                <b><span t-field="doc.empl_id.name" /></b>, bearing a/an
+                <t t-if="doc.nationality">
+                    <span t-esc="doc.nationality" />
+                </t>
+                <t t-if="doc.empl_id.passport_id">
+                    passport number <span
+                        t-esc="doc.empl_id.passport_id"
+                    /> , is currently employed with
+                </t>
+                <span t-field="doc.company_id.name" /> as a
+                <span t-field="doc.empl_id.job_id.name" />.
+            </p>
+
+            <p>
+                The monthly salary amounts to
+                <span t-field="doc.currency_id.symbol" />
+                <span t-field="doc.salary" /> <span
+                    t-if="doc.is_admin"
+                >, inclusive of allowances</span>.
+                <span t-if="not doc.is_admin">
+                    Additionally, our organization provides
+                    <span t-if="doc.empl_id.gender == 'male'">him </span>
+                    <span t-elif="doc.empl_id.gender == 'female'">her </span>
+                    accommodation and transportation facilities.
+                </span>
+            </p>
+
+            <p>
+                His bank transfer details are as follows: <br />
+                *NBO Account Details* <br />
+                <ul>
+
+                    <li>Account Name : <span
+                            t-field="doc.empl_id.bank_account_id.partner_id.name"
+                        /></li>
+                    <li>Account Number : <span
+                            t-field="doc.empl_id.bank_account_id.acc_number"
+                        /></li>
+                    <li>IBAN :</li>
+                    <li>Bank Name : <span
+                            t-field="doc.empl_id.bank_account_id.bank_id.name"
+                        /></li>
+                    <li>Swift Code : <span
+                            t-field="doc.empl_id.bank_account_id.bank_id.bic"
+                        /></li>
+                    <li>Mobile No. : <span t-field="doc.empl_id.mobile_phone" /></li>
+                </ul>
+            </p>
+
+            <p>
+                This certificate is provided to facilitate the opening of a bank account on
+                <span t-if="doc.empl_id.gender == 'male'">his </span>
+                    <span t-elif="doc.empl_id.gender == 'female'">her </span> behalf.
+            </p>
+        </div>
+    </template>
+</odoo>

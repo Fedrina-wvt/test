@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="sidebar_menu" inherit_id="devnix_hr_employee_portal.sidebar_menu">
+        <xpath expr="//li[@class='sidebar-list'][last()]" position="after">
+            <li
+                class="sidebar-list"
+                name="loan_menu"
+                t-if="request.env.user.portal_loan"
+            >
+                <i class="fa fa-thumb-tack" />
+                <a class="sidebar-link sidebar-title" href="#">
+                    <svg class="fill-icon">
+                        <use
+                            href="/devnix_hr_employee_portal/static/src/assets/svg/icon-sprite.svg#dash"
+                        />
+                    </svg>
+                    <span>Loan</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a
+                            class="submenu-title"
+                            href="/portal/loan/create"
+                        >Create Request</a>
+                    </li>
+                    <li>
+                        <a class="submenu-title" href="/portal/loan/my">My Requests</a>
+                    </li>
+                </ul>
+            </li>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="leaves_create">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Leaves: Create Leave'"/>
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Create Leave</h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog"></i>
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body custom-inputs">
+                        <form>
+                            <div class="row">
+                                <div class="col">
+                                    <div class="mb-3 row">
+                                        <label class="col-sm-3">Leave Type</label>
+                                        <div class="col-sm-9">
+                                            <select class="form-control" name="holiday_status_id" required="True">
+                                                <option value="">- Select -</option>
+                                                <t t-foreach="types" t-as="item">
+                                                    <option t-att-value="item.id">
+                                                        <t t-esc="item.name"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <div class="mb-3 row">
+                                        <label class="col-sm-3">Date from</label>
+                                        <div class="col-sm-9">
+                                            <input class="form-control" type="date" name="request_date_from"
+                                                   placeholder="Type your title in Placeholder"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <div class="mb-3 row">
+                                        <label class="col-sm-3">Date to</label>
+                                        <div class="col-sm-9">
+                                            <input class="form-control" type="date" name="request_date_to"
+                                                   placeholder="Type your title in Placeholder"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <div class="mb-3 row">
+                                        <label class="col-sm-3">Description</label>
+                                        <div class="col-sm-9">
+                                            <input class="form-control" type="text" name="name"
+                                                   placeholder="Type your title in Placeholder"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <div class="mb-3">
+                                        <button type="submit" class="btn btn-primary">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

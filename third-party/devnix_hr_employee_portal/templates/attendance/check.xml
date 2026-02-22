@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="attendance_check">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Attendance: Check'" />
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="text-center">Welcome <t t-esc="request.env.user.name" /></h5> <!--- <button id="scanButton" class="btn btn-secondary">Scan QR/Barcode</button>-->
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog"></i>
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center">
+<!--                            <div class="disable-qr-reader" style="display: none">-->
+<!--                                <button type="button" id="disableScanButton" class="btn btn-danger">Close Scanner</button>-->
+<!--                            </div>-->
+<!--                            <video id="preview" style="width:100%; height:auto;"></video>-->
+<!--                            <div id="result"></div>-->
+                            <div class="general-attendance">
+                                <div class="avatar">
+                                    <img class="img-100 rounded-circle" t-att-src="'/web/image/hr.employee/' + str(request.env.user.employee_id.id) + '/image_512'" alt="#" />
+                                    <div class="status bg-warning"></div>
+                                    <p style="color: red" class="mb-0" id="location_error" />
+                                    <t t-if="records and not records.check_out">
+                                        <p class="mb-0 mt-2">Checked in at: <t t-esc="records.check_in" /></p>
+                                        <button type="button" class="action_check_out btn btn-warning">Check Out</button>
+                                    </t>
+                                    <t t-elif="records and records.check_out">
+                                        <p class="mb-0 mt-2">Last Checked out at: <t t-esc="records.check_out" /></p>
+                                        <button type="button" class="action_check_in btn btn-success">Check In</button>
+                                    </t>
+                                    <t t-else="">
+                                        <p class="mb-0 mt-2">No Previous attendance</p>
+                                        <button type="button" class="action_check_in btn btn-success">Check In</button>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

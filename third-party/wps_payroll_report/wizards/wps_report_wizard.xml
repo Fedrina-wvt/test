@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_wps_report_wizard" model="ir.ui.view">
+        <field name="name">wps.report.wizard.form</field>
+        <field name="model">wps.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate WPS Report">
+                <group>
+                    <field name="batch_id" />
+                </group>
+
+                <footer>
+                    <button
+                        name="generate_excel"
+                        type="object"
+                        string="Generate Excel"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                </footer>
+
+                <group>
+                    <field name="file_name" readonly="1" invisible="0" />
+                    <field name="file_data" filename="file_name" invisible="0" />
+                </group>
+
+            </form>
+        </field>
+    </record>
+
+    <act_window
+        id="action_wps_report_wizard"
+        name="Generate WPS Report"
+        res_model="wps.report.wizard"
+        view_mode="form"
+        target="new"
+        view_id="view_wps_report_wizard"
+    />
+
+    <!-- Add menu under Payroll -->
+    <menuitem
+        id="menu_wps_report_root"
+        name="WPS Report"
+        parent="hr_payroll.menu_hr_payroll_report"
+        sequence="100"
+    />
+
+    <!-- Action that opens the wizard -->
+    <record id="action_open_wps_report_wizard" model="ir.actions.act_window">
+        <field name="name">Generate WPS Report</field>
+        <field name="res_model">wps.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu item that triggers the wizard -->
+    <menuitem
+        id="menu_generate_wps_report"
+        name="Generate WPS Report"
+        parent="menu_wps_report_root"
+        action="action_open_wps_report_wizard"
+        sequence="10"
+    />
+
+</odoo>

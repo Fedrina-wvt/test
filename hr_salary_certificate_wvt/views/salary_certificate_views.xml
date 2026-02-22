@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="salary_certificate_form_view_inherit" model="ir.ui.view">
+        <field name="name">Salary Certificate Form View - Inherit</field>
+        <field name="model">salary.certificate.master</field>
+        <field
+            name="inherit_id"
+            ref="hr_salary_certificate.salary_certificate_form_view"
+        />
+        <field name="arch" type="xml">
+            <field name="director_id" position="attributes">
+                <attribute name="string">HR</attribute>
+            </field>
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button
+                        name="action_mark_done"
+                        type="object"
+                        string="Mark as Done"
+                        class="btn-primary"
+                        icon="fa-check"
+                        invisible="state != 'draft'"
+                    />
+
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        class="btn-danger"
+                        icon="fa-times"
+                        invisible="state == 'draft'"
+                    />
+
+                    <button
+                        name="action_reset_to_draft"
+                        type="object"
+                        string="Reset to Draft"
+                        class="btn-secondary"
+                        icon="fa-undo"
+                        invisible="state == 'draft' or state == 'done'"
+                    />
+
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,done,cancel"
+                    />
+                </header>
+
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="contract_id" />
+                <field name="country_id" />
+                <field name="type" />
+                <field name="nationality" />
+            </xpath>
+            <xpath expr="//group" position="before">
+                <div class="oe_title">
+                    <h1><field name="name" /></h1>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='salary']" position="attributes">
+                <attribute name="readonly">True</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="after">
+                <chatter />
+            </xpath>
+            <field name="company_id" position="after">
+                <field name="is_admin" />
+            </field>
+        </field>
+    </record>
+</odoo>

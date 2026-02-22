@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="0">
+    <!--Personal Information-->
+    <record
+        id="hr_contract_salary_wvt_personal_info_passport_id"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Passport Number</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'passport_id')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary.hr_contract_salary_personal_info_type_general"
+        />
+        <field name="applies_on">employee</field>
+        <field name="placeholder">P612345</field>
+        <field name="sequence">1000</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_personal_info_x_studio_passport_issue_date"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Passport Issue Date</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_passport_date_of_issue')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary.hr_contract_salary_personal_info_type_general"
+        />
+        <field name="applies_on">employee</field>
+        <field name="display_type">date</field>
+        <field name="sequence">1001</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_personal_info_x_studio_passport_expiry_date"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Passport Expiry</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_passport_expiry_date')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary.hr_contract_salary_personal_info_type_general"
+        />
+        <field name="applies_on">employee</field>
+        <field name="display_type">date</field>
+        <field name="sequence">1002</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_personal_info_x_studio_passport_issue_place"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Passport Country of Issue</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_passport_place_of_issue')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary.hr_contract_salary_personal_info_type_general"
+        />
+        <field name="applies_on">employee</field>
+        <field name="sequence">1003</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_personal_info_marital"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Marital Status</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'marital')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary.hr_contract_salary_personal_info_type_general"
+        />
+        <field name="applies_on">employee</field>
+        <field name="display_type">radio</field>
+        <field name="sequence">1005</field>
+    </record>
+    <record
+        id="hr_contract_salary_personal_info_marital_single"
+        model="hr.contract.salary.personal.info.value"
+    >
+        <field name="name">Single</field>
+        <field name="value">single</field>
+        <field name="personal_info_id" ref="hr_contract_salary_personal_info_marital" />
+    </record>
+    <record
+        id="hr_contract_salary_personal_info_marital_married"
+        model="hr.contract.salary.personal.info.value"
+    >
+        <field name="name">Married</field>
+        <field name="value">married</field>
+        <field name="personal_info_id" ref="hr_contract_salary_personal_info_marital" />
+    </record>
+    <record
+        id="hr_contract_salary_personal_info_marital_cohabitant"
+        model="hr.contract.salary.personal.info.value"
+    >
+        <field name="name">Legal Cohabitant</field>
+        <field name="value">cohabitant</field>
+        <field name="personal_info_id" ref="hr_contract_salary_personal_info_marital" />
+    </record>
+    <record
+        id="hr_contract_salary_personal_info_marital_widower"
+        model="hr.contract.salary.personal.info.value"
+    >
+        <field name="name">Widower</field>
+        <field name="value">widower</field>
+        <field name="personal_info_id" ref="hr_contract_salary_personal_info_marital" />
+    </record>
+    <record
+        id="hr_contract_salary_personal_info_marital_divorced"
+        model="hr.contract.salary.personal.info.value"
+    >
+        <field name="name">Divorced</field>
+        <field name="value">divorced</field>
+        <field name="personal_info_id" ref="hr_contract_salary_personal_info_marital" />
+    </record>
+
+
+    <record
+        id="hr_contract_salary_personal_info_spouse_complete_name"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Spouse Name</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'spouse_complete_name')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary.hr_contract_salary_personal_info_type_general"
+        />
+        <field name="applies_on">employee</field>
+        <field name="sequence">1006</field>
+        <field name="is_required">False</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_personal_info_spouse_birth_date"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Spouse Birthdate</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'spouse_birthdate')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary.hr_contract_salary_personal_info_type_general"
+        />
+        <field name="applies_on">employee</field>
+        <field name="display_type">date</field>
+        <field name="sequence">1007</field>
+        <field name="is_required">False</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_personal_info_children"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Number of Dependents</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'children')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary.hr_contract_salary_personal_info_type_general"
+        />
+        <field name="applies_on">employee</field>
+        <field name="sequence">1007</field>
+        <field name="is_required">False</field>
+    </record>
+
+
+    <!--Emergency Contact-->
+    <record
+        id="hr_contract_salary_personal_info_emergency_email"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Email</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_contact_email')])"
+        />
+        <field name="applies_on">employee</field>
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary.hr_contract_salary_personal_info_type_emergency"
+        />
+        <field name="display_type">email</field>
+        <field name="sequence">10000</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_personal_info_x_studio_relationship_to_employee"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Relationship</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_relationship_to_employee')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary.hr_contract_salary_personal_info_type_emergency"
+        />
+        <field name="applies_on">employee</field>
+        <field name="placeholder">Mother</field>
+        <field name="sequence">10000</field>
+    </record>
+
+    <!--Driving Information Home-->
+    <record
+        id="hr_contract_salary_driving_info_driving_license"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">License Number</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_driving_license_')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary_wvt.hr_contract_salary_driving_info_home"
+        />
+        <field name="is_required">False</field>
+        <field name="applies_on">employee</field>
+        <field name="sequence">505</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_driving_info_issue_date"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Issue Date</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_issue_date_1')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary_wvt.hr_contract_salary_driving_info_home"
+        />
+        <field name="is_required">False</field>
+        <field name="applies_on">employee</field>
+        <field name="display_type">date</field>
+        <field name="sequence">510</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_driving_info_expiry_date"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Expiry Date</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_expiry_date')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary_wvt.hr_contract_salary_driving_info_home"
+        />
+        <field name="is_required">False</field>
+        <field name="applies_on">employee</field>
+        <field name="display_type">date</field>
+        <field name="sequence">515</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_driving_info_home_country"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Home Country</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_home_country_issued')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary_wvt.hr_contract_salary_driving_info_home"
+        />
+        <field name="is_required">False</field>
+        <field name="applies_on">employee</field>
+        <field name="sequence">520</field>
+    </record>
+
+    <!--Driving Information Work-->
+    <record
+        id="hr_contract_salary_driving_info_driving_license_work"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">License Number</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_driving_license_1')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary_wvt.hr_contract_salary_driving_info_work"
+        />
+        <field name="is_required">False</field>
+        <field name="applies_on">employee</field>
+        <field name="sequence">500</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_driving_info_issue_date_work"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Issue Date</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_issue_date_2')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary_wvt.hr_contract_salary_driving_info_work"
+        />
+        <field name="is_required">False</field>
+        <field name="applies_on">employee</field>
+        <field name="display_type">date</field>
+        <field name="sequence">505</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_driving_info_expiry_date_work"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Expiry Date</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_expiry_date_1')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary_wvt.hr_contract_salary_driving_info_work"
+        />
+        <field name="is_required">False</field>
+        <field name="applies_on">employee</field>
+        <field name="display_type">date</field>
+        <field name="sequence">510</field>
+    </record>
+
+    <record
+        id="hr_contract_salary_driving_info_driving_status_work"
+        model="hr.contract.salary.personal.info"
+    >
+        <field name="name">Driving Status</field>
+        <field
+            name="res_field_id"
+            model="ir.model.fields"
+            eval="obj().search([('model', '=', 'hr.employee'), ('name', '=', 'x_studio_driving_status')])"
+        />
+        <field
+            name="info_type_id"
+            ref="hr_contract_salary_wvt.hr_contract_salary_driving_info_work"
+        />
+        <field name="is_required">False</field>
+        <field name="applies_on">employee</field>
+        <field name="display_type">radio</field>
+        <field name="sequence">520</field>
+    </record>
+    <record
+        id="hr_contract_salary_driving_info_driving_status_company_car"
+        model="hr.contract.salary.personal.info.value"
+    >
+        <field name="name">Company Car</field>
+        <field name="value">Company Car</field>
+        <field
+            name="personal_info_id"
+            ref="hr_contract_salary_driving_info_driving_status_work"
+        />
+    </record>
+    <record
+        id="hr_contract_salary_driving_info_driving_status_rental_car"
+        model="hr.contract.salary.personal.info.value"
+    >
+        <field name="name">Rental Car</field>
+        <field name="value">Rental Car</field>
+        <field
+            name="personal_info_id"
+            ref="hr_contract_salary_driving_info_driving_status_work"
+        />
+    </record>
+    <record
+        id="hr_contract_salary_driving_info_driving_status_unknown"
+        model="hr.contract.salary.personal.info.value"
+    >
+        <field name="name">Unknown</field>
+        <field name="value">Unknown</field>
+        <field
+            name="personal_info_id"
+            ref="hr_contract_salary_driving_info_driving_status_work"
+        />
+    </record>
+    <record
+        id="hr_contract_salary_driving_info_driving_status_cant_drive"
+        model="hr.contract.salary.personal.info.value"
+    >
+        <field name="name">CAN'T DRIVE</field>
+        <field name="value">CAN'T DRIVE</field>
+        <field
+            name="personal_info_id"
+            ref="hr_contract_salary_driving_info_driving_status_work"
+        />
+    </record>
+    <record
+        id="hr_contract_salary_driving_info_driving_status_can_drive"
+        model="hr.contract.salary.personal.info.value"
+    >
+        <field name="name">Can Drive but no GCC License</field>
+        <field name="value">Can Drive but no GCC License</field>
+        <field
+            name="personal_info_id"
+            ref="hr_contract_salary_driving_info_driving_status_work"
+        />
+    </record>
+</odoo>

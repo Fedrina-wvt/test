@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="loan_create" name="Create Loan">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Loan: Create Request'" />
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Create Loan Request</h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog" />
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card" />
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card" />
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body custom-inputs">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <form method="post" enctype="multipart/form-data">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Employee</label>
+                                                <div class="col-sm-9">
+                                                    <select
+                                                        class="form-control"
+                                                        name="employee_id"
+                                                        required="True"
+                                                    >
+                                                        <option
+                                                            value=""
+                                                        >- Select -</option>
+                                                        <t
+                                                            t-foreach="employees"
+                                                            t-as="item"
+                                                        >
+                                                            <option
+                                                                t-att-value="item.id"
+                                                                t-att-selected="loan and loan.employee_id.id == item.id"
+                                                            >
+                                                                <t t-esc="item.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label
+                                                    class="col-sm-3"
+                                                >Request Date</label>
+                                                <div class="col-sm-9">
+                                                    <input
+                                                        class="form-control"
+                                                        type="date"
+                                                        name="date"
+                                                        t-att-value="loan and loan.date or today_formatted_date"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label
+                                                    class="col-sm-3"
+                                                >Loan Amount</label>
+                                                <div class="col-sm-9">
+                                                    <div class="input-group">
+                                                        <input
+                                                            class="form-control"
+                                                            type="number"
+                                                            step="0.01"
+                                                            name="loan_amount"
+                                                            required="True"
+                                                            t-att-value="loan and loan.loan_amount"
+                                                        />
+
+                                                        <select
+                                                            class="form-control"
+                                                            name="currency_id"
+                                                            required="True"
+                                                        >
+                                                            <option
+                                                                value=""
+                                                            >- Currency -</option>
+                                                            <t
+                                                                t-foreach="currencies"
+                                                                t-as="item"
+                                                            >
+                                                                <option
+                                                                    t-att-value="item.id"
+                                                                    t-att-selected="loan and loan.currency_id.id == item.id"
+                                                                >
+                                                                    <t
+                                                                        t-esc="item.name"
+                                                                    />
+                                                                </option>
+                                                            </t>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label
+                                                    class="col-sm-3"
+                                                >Payment Start Date</label>
+                                                <div class="col-sm-9">
+                                                    <input
+                                                        class="form-control"
+                                                        type="date"
+                                                        name="payment_date"
+                                                        t-att-value="loan and loan.payment_date"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label
+                                                    class="col-sm-3"
+                                                >Number of Installment</label>
+                                                <div class="col-sm-9">
+                                                    <div class="input-group">
+                                                        <input
+                                                            class="form-control"
+                                                            type="number"
+                                                            step="1"
+                                                            name="installment"
+                                                            required="True"
+                                                            placeholder="Enter Installment (eg. 12)"
+                                                            t-att-value="loan and loan.installment"
+                                                        />
+                                                        <button
+                                                            t-if="not loan"
+                                                            type="submit"
+                                                            name="action"
+                                                            value="compute"
+                                                            class="btn btn-secondary"
+                                                        >
+                                                            Compute
+                                                        </button>
+                                                        <button
+                                                            t-else=""
+                                                            type="submit"
+                                                            name="action"
+                                                            value="recompute"
+                                                            class="btn btn-secondary"
+                                                        >
+                                                            Recompute
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <t t-if="installments">
+                                        <div class="row mt-4">
+                                            <div class="col">
+                                                <h6>Installment Schedule</h6>
+                                                <table
+                                                    class="table table-sm table-bordered"
+                                                >
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Date</th>
+                                                            <th
+                                                                class="text-end"
+                                                            >Amount</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <t
+                                                            t-foreach="installments"
+                                                            t-as="line"
+                                                        >
+                                                            <tr>
+                                                                <td><span
+                                                                        t-esc="line.date"
+                                                                    /></td>
+                                                                <td
+                                                                    class="text-end"
+                                                                ><span
+                                                                        t-field="line.amount"
+                                                                        t-options='{"widget": "float", "precision": 2}'
+                                                                    /></td>
+                                                            </tr>
+                                                        </t>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <br />
+                                    <t t-if="loan">
+                                        <input
+                                            type="hidden"
+                                            name="loan_id"
+                                            t-att-value="loan.id"
+                                        />
+                                    </t>
+                                    <div class="row" t-if="installments">
+                                        <div class="col">
+                                            <div class="mb-3">
+                                                <button
+                                                    type="submit"
+                                                    name="action"
+                                                    value="submit"
+                                                    class="btn btn-primary"
+                                                >Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

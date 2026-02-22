@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="payroll_create">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Payroll: Create Batch'"/>
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Create Payroll Batch</h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog"></i>
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body custom-inputs">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <form method="post">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Operation Type</label>
+                                                <div class="col-sm-9">
+                                                    <select class="form-control" id="operation_type">
+                                                        <option value="">- Select -</option>
+                                                        <option value="employees">Employees</option>
+                                                        <option value="departments">Departments</option>
+                                                        <option value="nationalities">Nationalities</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row employees_selection selection_optional" style="display: none">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Employees</label>
+                                                <div class="col-sm-9">
+                                                    <input type="checkbox" name="is_all_employees" id="is_all_employees" /> All Employees
+                                                    <select class="form-control" name="emp_ids" multiple="multiple">
+                                                        <option value="">- Select -</option>
+                                                        <t t-foreach="employees" t-as="item">
+                                                            <option t-att-value="item.id">
+                                                                <t t-esc="item.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row departments_selection selection_optional" style="display: none">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Departments</label>
+                                                <div class="col-sm-9">
+                                                    <select class="form-control" name="department_ids" multiple="multiple">
+                                                        <option value="">- Select -</option>
+                                                        <t t-foreach="departments" t-as="item">
+                                                            <option t-att-value="item.id">
+                                                                <t t-esc="item.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row nationalities_selection selection_optional" style="display: none">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Nationalities</label>
+                                                <div class="col-sm-9">
+                                                    <select class="form-control" name="nationality_ids" multiple="multiple">
+                                                        <option value="">- Select -</option>
+                                                        <t t-foreach="nationalities" t-as="item">
+                                                            <option t-att-value="item.id">
+                                                                <t t-esc="item.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Date from</label>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control" type="date" name="date_start" required="true"
+                                                           placeholder="Type your title in Placeholder"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Date to</label>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control" type="date" name="date_end" required="true"
+                                                           placeholder="Type your title in Placeholder"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3">Description</label>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control" type="text" name="name" required="true"
+                                                           placeholder="Type your title in Placeholder"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-3">
+                                                <button type="submit" class="btn btn-primary">Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col-md-4">
+                                <div id="leave_details" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="payroll_all_batches">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Payroll Batches'"/>
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Payroll Batches</h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog"></i>
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <form>
+                            <div class="row mb-2">
+                                <div class="col-md-3">
+                                    <input type="date" class="form-control" name="date_from" t-att-value="post.get('date_from')" />
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="date" class="form-control" name="date_to" t-att-value="post.get('date_to')" />
+                                </div>
+                                <div class="col-md-3">
+                                    <button type="submit" class="btn btn-success">Filter</button>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="dt-ext table-responsive">
+                            <table class="display" id="export-button">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Date From</th>
+                                        <th scope="col">Date To</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="records" t-as="item">
+                                        <tr>
+                                            <td><t t-esc="item.name" /></td>
+                                            <td><t t-esc="item.date_start" /></td>
+                                            <td><t t-esc="item.date_end" /></td>
+                                            <td><span t-field="item.state" /></td>
+                                            <td>
+                                                <t t-if="item.state == 'draft'">
+                                                    <form method="post">
+                                                        <input type="hidden" name="id" t-att-value="item.id" />
+                                                        <input type="hidden" name="request_type" value="generate_payslips" />
+                                                        <button type="submit" class="btn btn-primary">Generate Slips</button>
+                                                    </form>
+                                                </t>
+                                                <t t-if="item.slip_ids">
+                                                    <a t-att-href="'/portal/payroll/batch/' + str(item.id)" class="btn btn-primary">Payslips</a>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="view_users_form">
+        <field name="name">res.users</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="hr_employee_portal_wvt.view_users_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='portal_menuitems']" position='inside'>
+              <field name="portal_maintenance" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

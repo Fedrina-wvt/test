@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_salary_certificate_master_admin,salary.certificate.master.admin,hr_salary_certificate.model_salary_certificate_master,hr_contract.group_hr_contract_manager,1,1,1,1

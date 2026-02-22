@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="inherit_sidebar_menu" inherit_id="devnix_hr_employee_portal.sidebar_menu">
+        <xpath expr="//li[@class='sidebar-list'][last()]" position="after">
+            <li class="sidebar-list">
+                <i class="fa fa-thumb-tack"></i>
+                <a class="sidebar-link sidebar-title" href="#">
+                    <svg class="fill-icon">
+                        <use href="/devnix_hr_employee_portal/static/src/assets/svg/icon-sprite.svg#user-visitor"></use>
+                    </svg>
+                    <span>Expenses</span>
+                </a>
+                <ul class="sidebar-submenu">
+                    <li>
+                        <a class="submenu-title" href="/portal/expenses/create">Create Expense</a>
+                    </li>
+                    <li>
+                        <a class="submenu-title" href="/portal/expenses/my">My Expenses</a>
+                    </li>
+                    <li t-if="request.env.user.employee_id.see_all_expenses">
+                        <a class="submenu-title" href="/portal/expenses/all">All Expenses</a>
+                    </li>
+                </ul>
+            </li>
+        </xpath>
+    </template>
+</odoo>

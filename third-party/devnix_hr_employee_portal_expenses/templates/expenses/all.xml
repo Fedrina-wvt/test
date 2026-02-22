@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="expenses_all">
+        <t t-call="devnix_hr_employee_portal.master_layout">
+            <t t-set="page_title" t-value="'Employees expenses'"/>
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>expenses</h5>
+                        <div class="card-header-right">
+                            <ul class="list-unstyled card-option">
+                                <li>
+                                    <i class="fa fa-spin fa-cog"></i>
+                                </li>
+                                <li>
+                                    <i class="view-html fa fa-code"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-maximize full-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-minus minimize-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-refresh reload-card"></i>
+                                </li>
+                                <li>
+                                    <i class="icofont icofont-error close-card"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <form>
+                            <div class="row mb-2">
+                                <div class="col-md-3">
+                                    <select class="form-control" name="employee_id">
+                                        <t t-foreach="employees" t-as="item">
+                                            <option t-att-value="item.id" t-att-selected="item.id == int(post.get('employee_id')) if post.get('employee_id') else False"><t t-esc="item.name" /></option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="date" class="form-control" name="date_from" t-att-value="post.get('date_from')" />
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="date" class="form-control" name="date_to" t-att-value="post.get('date_to')" />
+                                </div>
+                                <div class="col-md-3">
+                                    <button type="submit" class="btn btn-success">Filter</button>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="dt-ext table-responsive">
+                            <table class="display" id="export-button">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Date</th>
+                                        <th scope="col">Description</th>
+                                        <th scope="col">Paid By</th>
+                                        <th scope="col">Total</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="records" t-as="item">
+                                        <tr>
+                                            <td><t t-esc="item.date" /></td>
+                                            <td><t t-esc="item.name" /></td>
+                                            <td><span t-field="item.payment_mode" /></td>
+                                            <td><t t-esc="item.total_amount_currency" /></td>
+                                            <td><span t-field="item.state" /></td>
+                                            <td>
+                                                <t t-if="item.sheet_id and item.sheet_id.portal_can_approve()">
+                                                    <t t-if="item.sheet_id.state == 'submit'">
+                                                        <form method="post" style="width: 50%">
+                                                            <input type="hidden" name="id" t-att-value="item.id" />
+                                                            <input type="hidden" name="action_type" value="action_approve" />
+                                                            <button type="submit" class="btn btn-sm btn-primary">Approve</button>
+                                                        </form>
+                                                        <form method="post" style="width: 50%">
+                                                            <input type="hidden" name="id" t-att-value="item.id" />
+                                                            <input type="hidden" name="action_type" value="action_refuse" />
+                                                            <button type="submit" class="btn btn-sm btn-primary">Refuse</button>
+                                                        </form>
+                                                    </t>
+                                                    <t t-if="item.sheet_id and item.sheet_id.portal_can_approve() and item.sheet_id.state in ['approve','post']">
+                                                        <a t-att-href="'/portal/expenses/details/' + str(item.id)" class="btn btn-primary">Post Journal Entries</a>
+                                                    </t>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
